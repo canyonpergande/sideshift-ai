@@ -205,7 +205,7 @@ function PaymentsSection() {
             Upcoming Payments
           </h3>
           <p className="text-sm font-semibold text-brand-accent">
-            Total owed -> {formatCurrency(total)}
+            Total owed {"->"} {formatCurrency(total)}
           </p>
         </div>
         <a href="#" className="text-sm font-semibold text-brand-accent hover:underline">

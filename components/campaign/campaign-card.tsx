@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -61,6 +62,24 @@ export function CampaignCard() {
           Open email preview
         </Link>
       </div>
+
+      <div className="grid grid-cols-6 gap-1 border-t border-border/80 bg-slate-50 p-2">
+        <ToolbarItem label="Creators" icon={<UserIcon />} />
+        <ToolbarItem label="Analytics" icon={<ChartIcon />} />
+        <ToolbarItem label="Posts" icon={<DocIcon />} />
+        <ToolbarItem label="Payouts" icon={<CardIcon />} />
+        <Link
+          href="/campaign/notifications"
+          aria-label="Notification preferences"
+          className="group flex h-11 items-center justify-center rounded-lg border border-transparent text-slate-500 transition hover:border-brand/20 hover:bg-brand-soft hover:text-brand"
+        >
+          <div className="relative">
+            <BellIcon />
+            <span className="absolute -right-1 -top-1 size-2 rounded-full bg-brand" />
+          </div>
+        </Link>
+        <ToolbarItem label="More" icon={<DotsIcon />} />
+      </div>
     </Card>
   );
 }
@@ -71,5 +90,76 @@ function Stat({ label, value }: { label: string; value: string }) {
       <p className="text-xs text-slate-500">{label}</p>
       <p className="mt-1 text-xl font-semibold text-brand-ink">{value}</p>
     </div>
+  );
+}
+
+function ToolbarItem({ label, icon }: { label: string; icon: ReactNode }) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      className="flex h-11 items-center justify-center rounded-lg border border-transparent text-slate-400"
+    >
+      {icon}
+    </button>
+  );
+}
+
+function UserIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <circle cx="12" cy="7.5" r="3.5" />
+      <path d="M5 19.5c1.8-3 4-4.5 7-4.5s5.2 1.5 7 4.5" />
+    </svg>
+  );
+}
+
+function ChartIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <path d="M4 19.5h16" />
+      <path d="M7 15V9" />
+      <path d="M12 15V5" />
+      <path d="M17 15v-7" />
+    </svg>
+  );
+}
+
+function DocIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <path d="M7 3.5h7l4 4v13H7z" />
+      <path d="M14 3.5v4h4" />
+      <path d="M9.5 12h5" />
+      <path d="M9.5 15h5" />
+    </svg>
+  );
+}
+
+function CardIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <rect x="3.5" y="6" width="17" height="12" rx="2" />
+      <path d="M3.5 10h17" />
+    </svg>
+  );
+}
+
+function BellIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <path d="M6.5 16.5H18l-1.4-1.7v-4.2A4.6 4.6 0 0 0 12 6a4.6 4.6 0 0 0-4.6 4.6v4.2z" />
+      <path d="M10 18.5a2.1 2.1 0 0 0 4.2 0" />
+    </svg>
+  );
+}
+
+function DotsIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-5" fill="currentColor">
+      <circle cx="6" cy="12" r="1.7" />
+      <circle cx="12" cy="12" r="1.7" />
+      <circle cx="18" cy="12" r="1.7" />
+    </svg>
   );
 }
