@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  min-height: 100vh;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(94, 122, 151, 0.16) 1px, transparent 0),
+    linear-gradient(180deg, #f8fbff 0%, #edf6ff 18%, #f9fcff 65%, #ffffff 100%);
+  background-size: 22px 22px, auto;
+  color: hsl(223 35% 16%);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
