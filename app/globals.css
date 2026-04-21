@@ -4,14 +4,16 @@
 
 :root {
   color-scheme: light;
+  --font-manrope: "Avenir Next", "Gill Sans", "Trebuchet MS", sans-serif;
+  --font-sora: "Avenir Next", "Trebuchet MS", sans-serif;
 }
 
 body {
   min-height: 100vh;
   background-image:
-    radial-gradient(circle at 1px 1px, rgba(94, 122, 151, 0.16) 1px, transparent 0),
-    linear-gradient(180deg, #f8fbff 0%, #edf6ff 18%, #f9fcff 65%, #ffffff 100%);
-  background-size: 22px 22px, auto;
+    radial-gradient(circle at top left, rgba(86, 255, 120, 0.12), transparent 26%),
+    radial-gradient(circle at top right, rgba(0, 0, 0, 0.035), transparent 24%),
+    linear-gradient(180deg, #fbfcfb 0%, #f5f8f6 100%);
   color: hsl(223 35% 16%);
 }
 
